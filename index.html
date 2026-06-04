@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>On Kawara - Video Avatar</title>
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:Arial, sans-serif;
+  background:#07091a;
+  color:white;
+}
+
+.slide{
+  display:none;
+  width:100vw;
+  height:100vh;
+  padding:70px;
+  box-sizing:border-box;
+  background:radial-gradient(circle,#151936,#03040c);
+  position:relative;
+}
+
+.slide.active{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+h1{
+  color:#ffe06b;
+  font-size:52px;
+}
+
+p{
+  font-size:28px;
+  line-height:1.5;
+  max-width:720px;
+  background:rgba(0,0,0,.45);
+  padding:30px;
+  border-radius:20px;
+}
+
+.avatar{
+  width:380px;
+  animation: hablar .8s infinite alternate;
+}
+
+@keyframes hablar{
+  from{transform:translateY(0) rotate(-1deg);}
+  to{transform:translateY(-12px) rotate(1deg);}
+}
+
+.stars{
+  position:fixed;
+  inset:0;
+  background-image:radial-gradient(white 1px, transparent 1px);
+  background-size:55px 55px;
+  opacity:.35;
+  animation: estrellas 30s linear infinite;
+}
+
+@keyframes estrellas{
+  from{background-position:0 0;}
+  to{background-position:500px 500px;}
+}
+
+.objeto{
+  position:absolute;
+  font-size:70px;
+  opacity:.25;
+  animation: flotar 4s infinite alternate;
+}
+
+@keyframes flotar{
+  from{transform:translateY(0);}
+  to{transform:translateY(-25px);}
+}
+
+.controls{
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:10;
+}
+
+button{
+  padding:15px 25px;
+  border:none;
+  border-radius:12px;
+  background:#ffe06b;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<section class="slide active">
+  <div>
+    <h1>Presentación</h1>
+    <p>Hola. Mi nombre es On Kawara. Nací en Japón y dediqué gran parte de mi vida a reflexionar sobre el tiempo, la memoria y la existencia humana. A través de mi arte intenté responder una pregunta muy simple: ¿cómo podemos registrar que hemos estado aquí?</p>
+  </div>
+  <img id="avatar" class="avatar" src="assets/1.png">
+  <div class="objeto" style="top:80px;left:80px;">🕒</div>
+  <div class="objeto" style="top:100px;right:120px;">📅</div>
+</section>
+
+<section class="slide">
+  <div>
+    <h1>Date Paintings</h1>
+    <p>Una de mis obras más conocidas fue Today Series, también llamada Date Paintings. En ella pintaba la fecha exacta del día en que realizaba cada obra. No buscaba representar paisajes o personas. Mi objetivo era registrar el paso del tiempo y demostrar que ese día había sido vivido.</p>
+  </div>
+  <img class="avatar avatar-change" src="assets/2.png">
+  <div class="objeto" style="top:90px;left:120px;">JAN 4 1966</div>
+</section>
+
+<section class="slide">
+  <div>
+    <h1>Postales y telegramas</h1>
+    <p>También enviaba postales y telegramas. Algunas indicaban la hora en que me levantaba y otras llevaban un mensaje muy sencillo: “I Am Still Alive”. Con estas acciones convertí momentos cotidianos en obras de arte.</p>
+  </div>
+  <img class="avatar avatar-change" src="assets/3.png">
+  <div class="objeto" style="top:120px;right:160px;">✉️</div>
+</section>
+
+<section class="slide">
+  <div>
+    <h1>Obras destacadas</h1>
+    <p>Entre mis obras más importantes se encuentran Today Series, I Got Up, I Am Still Alive y One Million Years. Todas ellas hablan del paso del tiempo y de nuestra presencia en el mundo.</p>
+  </div>
+  <img class="avatar avatar-change" src="assets/4.png">
+  <div class="objeto" style="top:110px;right:100px;">🖼️</div>
+</section>
+
+<section class="slide">
+  <div>
+    <h1>Silencios que Hablan</h1>
+    <p>La actividad Silencios que Hablan comparte una idea muy cercana a mi trabajo. Así como yo documenté mi existencia mediante fechas, postales y registros, ustedes pueden representar momentos importantes de sus vidas mediante imágenes, objetos o símbolos. A veces una imagen puede expresar más que muchas palabras.</p>
+  </div>
+  <img class="avatar avatar-change" src="assets/5.png">
+  <div class="objeto" style="top:120px;right:130px;">🎨</div>
+</section>
+
+<section class="slide">
+  <div>
+    <h1>Despedida</h1>
+    <p>Cada momento que vivimos deja una huella. El arte nos permite conservar esos recuerdos y compartirlos con los demás. Gracias por acompañarme en este recorrido por mi obra y por mi forma de entender el tiempo.</p>
+  </div>
+  <img class="avatar avatar-change" src="assets/6.png">
+  <div class="objeto" style="top:90px;right:120px;">✨</div>
+</section>
+
+<div class="controls">
+  <button onclick="iniciar()">▶ Iniciar video</button>
+  <button onclick="siguiente()">Siguiente ▶</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+let actual = 0;
+
+const textos = [
+"Hola. Mi nombre es On Kawara. Nací en Japón y dediqué gran parte de mi vida a reflexionar sobre el tiempo, la memoria y la existencia humana. A través de mi arte intenté responder una pregunta muy simple: ¿cómo podemos registrar que hemos estado aquí?",
+"Una de mis obras más conocidas fue Today Series, también llamada Date Paintings. En ella pintaba la fecha exacta del día en que realizaba cada obra. No buscaba representar paisajes o personas. Mi objetivo era registrar el paso del tiempo y demostrar que ese día había sido vivido.",
+"También enviaba postales y telegramas. Algunas indicaban la hora en que me levantaba y otras llevaban un mensaje muy sencillo: I Am Still Alive. Con estas acciones convertí momentos cotidianos en obras de arte.",
+"Entre mis obras más importantes se encuentran Today Series, I Got Up, I Am Still Alive y One Million Years. Todas ellas hablan del paso del tiempo y de nuestra presencia en el mundo.",
+"La actividad Silencios que Hablan comparte una idea muy cercana a mi trabajo. Así como yo documenté mi existencia mediante fechas, postales y registros, ustedes pueden representar momentos importantes de sus vidas mediante imágenes, objetos o símbolos. A veces una imagen puede expresar más que muchas palabras.",
+"Cada momento que vivimos deja una huella. El arte nos permite conservar esos recuerdos y compartirlos con los demás. Gracias por acompañarme en este recorrido por mi obra y por mi forma de entender el tiempo."
+];
+
+const tiempos = [20000,20000,20000,20000,25000,15000];
+
+function hablar(texto){
+  speechSynthesis.cancel();
+  const voz = new SpeechSynthesisUtterance(texto);
+  voz.lang = "es-ES";
+  voz.rate = 0.85;
+  voz.pitch = 0.85;
+  speechSynthesis.speak(voz);
+}
+
+function mostrar(){
+  slides.forEach(s => s.classList.remove("active"));
+  slides[actual].classList.add("active");
+  hablar(textos[actual]);
+}
+
+function siguiente(){
+  actual++;
+  if(actual >= slides.length){
+    actual = 0;
+  }
+  mostrar();
+}
+
+function iniciar(){
+  actual = 0;
+  mostrar();
+
+  let total = 0;
+  tiempos.forEach((tiempo, index)=>{
+    total += tiempo;
+    setTimeout(()=>{
+      if(index < slides.length - 1){
+        actual++;
+        mostrar();
+      }
+    }, total);
+  });
+}
+</script>
+
+</body>
+</html>
